@@ -1,0 +1,30 @@
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Raw and generated datasets
+Data/Raw/
+Data/*.zip
+Data/Cleaned/cleaned_collisions.csv
+
+# Generated databases
+Data/Cleaned/*.db
+
+# Trained models
+models/*.joblib
+
+# Old output folder
+output/
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db

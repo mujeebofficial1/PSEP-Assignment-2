@@ -1,0 +1,9 @@
+{
+    "Model": "Logistic Regression",
+    "Accuracy": 0.5309,
+    "Precision": 0.2386,
+    "Recall": 0.721,
+    "F1 Score": 0.3586,
+    "ROC-AUC": 0.6611,
+    "PR-AUC": 0.3598
+}
