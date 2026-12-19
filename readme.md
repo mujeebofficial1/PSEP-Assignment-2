@@ -16,49 +16,82 @@ The machine learning task is to predict whether a reported vehicle collision inv
 - **Columns:** 29
 - **Data period:** January 2015 – February 2017
 - **Raw file:** `database.csv`
+- **Licence:** CC0: Public Domain
+- **Access date:** 19 December 2026
 
-The original dataset is stored in `Data/Raw/`. The raw data is preserved, and the cleaned dataset is saved separately.
+The dataset was collected by the New York Police Department (NYPD) and published through NYC Open Data.
 
-**Dataset licence:** Check the licence shown on the original Kaggle dataset page before redistributing the dataset.
+### Dataset Setup
+
+The raw dataset and generated cleaned dataset are excluded from Git because of their large file sizes.
+
+To run this project:
+
+1. Visit the [Kaggle dataset page](https://www.kaggle.com/datasets/nypd/vehicle-collisions).
+2. Download the dataset.
+3. Extract `database.csv` from the downloaded ZIP file.
+4. Create the following folder if it does not exist:
+
+   `Data/Raw/`
+
+5. Place `database.csv` inside that folder.
+
+The expected file location is:
+
+`Data/Raw/database.csv`
+
+Run the cleaning script to generate the cleaned dataset and data quality report before running the analysis, database, and machine learning scripts.
 
 ## 3. Project Structure
 
 ```text
 Assignment 2/
-│
-├── Data/
-│   ├── Raw/
-│   │   └── database.csv
-│   └── Cleaned/
-│       ├── cleaned_collisions.csv
-│       ├── data_quality_report.csv
-│       └── collisions.db
-│
-├── src/
-│   ├── cleaning.py
-│   ├── analysis.py
-│   ├── database.py
-│   └── model_training.py
-│
-├── tests/
-│   └── test_cleaning.py
-│
-├── outputs/
-│   ├── figures/
-│   └── reports/
-│
-├── models/
-│   └── best_model.joblib
-│
-├── docs/
-│   ├── schema.md
-│   ├── assumptions.md
-│   ├── exploration.md
-│   └── model_card.md
-│
-├── requirements.txt
-└── readme.md
+|
+|-- .github/
+|   |-- workflows/
+|       |-- tests.yml
+|
+|-- Data/
+|   |-- Raw/                 (downloaded separately)
+|   |-- Cleaned/
+|       |-- data_quality_report.csv
+|
+|-- Notebook/
+|   |-- dataset-inspection.ipynb
+|
+|-- docs/
+|   |-- assumptions.md
+|   |-- exploration.md
+|   |-- model_card.md
+|   |-- schema.md
+|   |-- system_design.md
+|
+|-- outputs/
+|   |-- figures/
+|   |-- reports/
+|
+|-- sql/
+|   |-- social_feed.sql
+|
+|-- src/
+|   |-- __init__.py
+|   |-- analysis.py
+|   |-- cleaning.py
+|   |-- database.py
+|   |-- model_training.py
+|   |-- social_feed_experiment.py
+|   |-- cleaning.ipynb
+|
+|-- tests/
+|   |-- test_cleaning.py
+|   |-- test-cleaning.ipynb
+|
+|-- .gitignore
+|-- readme.md
+|-- requirements.txt
 ```
+
+**Note:** Large datasets, generated databases, and trained model files are excluded from the Git repository.
 
 ## 4. Technologies Used
 
@@ -182,8 +215,52 @@ Three classification algorithms were evaluated:
 
 ### Model Comparison
 
-| Model | Accuracy | Precision | Recall | F1 Score | ROC-AUC |
-|---|---:|---:|---:|---:|---:|
-| Logistic Regression | 0.5309 | 0.2386 | 0.7210 | 0.3586 | 0.6611 |
-| Decision Tree | 0.6125 | 0.2575 | 0.6001 | 0.3603 | 0.6655 |
-| Random Forest | 0.5892 | 0.2566 |
+The models were evaluated using accuracy, precision, recall, F1-score, ROC-AUC, and PR-AUC.
+
+| Model | Accuracy | Precision | Recall | F1 Score | ROC-AUC | PR-AUC |
+|---|---:|---:|---:|---:|---:|---:|
+| Logistic Regression | 0.5309 | 0.2386 | 0.7210 | 0.3586 | 0.6611 | 0.3598 |
+| Decision Tree | 0.6125 | 0.2575 | 0.6001 | 0.3603 | 0.6655 | 0.3531 |
+| Random Forest | 0.5892 | 0.2566 | 0.6635 | 0.3701 | 0.6811 | 0.3792 |
+
+### Selected Model
+
+Random Forest was selected because it achieved the highest F1-score, ROC-AUC, and PR-AUC among the three evaluated models.
+
+### Cross-Validation
+
+Three-fold cross-validation was performed using a 30,000-record sample of the training data.
+
+| Metric | Mean Score | Standard Deviation |
+|---|---:|---:|
+| Accuracy | 0.6653 | 0.0155 |
+| Precision | 0.2763 | 0.0070 |
+| Recall | 0.4973 | 0.0233 |
+| F1 Score | 0.3548 | 0.0016 |
+| ROC-AUC | 0.6594 | 0.0042 |
+
+### Important Limitations
+
+- The dataset is imbalanced, with approximately 18.19% positive injury cases.
+- Model precision is low, meaning many predicted injury cases are false positives.
+- The model identifies recorded injury occurrence for reported collisions. It does not predict injuries before a collision happens.
+- The results are suitable for educational and research purposes, not direct clinical or operational decision-making.
+
+### Generated Outputs
+
+The project generates:
+
+- Data quality reports.
+- Collision analysis charts.
+- Borough and year summary reports.
+- SQLite database and SQL query results.
+- Model comparison results.
+- Cross-validation results.
+- Error analysis and test predictions.
+- A saved Random Forest model.
+
+Generated datasets, databases, and model files are excluded from the Git repository.
+
+### Conclusion
+
+This project demonstrates data cleaning, exploratory data analysis, SQL database operations, machine learning classification, model evaluation, testing, and GitHub Actions automation using the NYPD vehicle collision dataset.
