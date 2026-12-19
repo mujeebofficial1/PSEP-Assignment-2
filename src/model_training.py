@@ -3,26 +3,26 @@
 # Roll number: TRN-2026-003058
 # Date: 18 December 2026
 
-import pandas as pd
 from pathlib import Path
-from sklearn.model_selection import train_test_split
-import numpy as np
 
+import numpy as np
+import pandas as pd
 from sklearn.compose import ColumnTransformer
-from sklearn.pipeline import Pipeline
 from sklearn.impute import SimpleImputer
-from sklearn.preprocessing import StandardScaler, OneHotEncoder
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     accuracy_score,
-    precision_score,
-    recall_score,
-    f1_score,
-    roc_auc_score,
     average_precision_score,
     classification_report,
-    confusion_matrix
+    confusion_matrix,
+    f1_score,
+    precision_score,
+    recall_score,
+    roc_auc_score,
 )
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 # Find project folders
 project_root = Path(__file__).resolve().parent.parent
@@ -327,7 +327,7 @@ print(comparison_df.round(4))
 
 
 
-from sklearn.model_selection import cross_validate, StratifiedKFold
+from sklearn.model_selection import StratifiedKFold, cross_validate
 
 # Cross-validation on Random Forest
 

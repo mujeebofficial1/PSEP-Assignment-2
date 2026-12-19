@@ -6,11 +6,11 @@
 import pandas as pd
 
 from src.cleaning import (
-    load_data,
     convert_date,
-    standardize_text,
+    load_data,
     remove_duplicates,
-    validate_data
+    standardize_text,
+    validate_data,
 )
 
 

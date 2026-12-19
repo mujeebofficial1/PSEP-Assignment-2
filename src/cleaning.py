@@ -3,8 +3,10 @@
 # Roll number: TRN-2026-003058
 # Date: 18 December 2026
 
-import pandas as pd
 from pathlib import Path
+
+import pandas as pd
+
 
 def load_data(file_path):
     """Load the original collision dataset."""
